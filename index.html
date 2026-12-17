@@ -1,0 +1,3778 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amigo Secreto Pro — Sorteio Blindado</title>
+    <meta name="description"
+        content="Organize seu Amigo Secreto com sorteio blindado, restrições por grupo e convites secretos animados. 100% gratuito e privado no seu navegador." />
+    <meta name="theme-color" content="#0a121d" />
+
+    <!-- Meta Tags de Prévia (WhatsApp, Telegram, Redes Sociais) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="🎁 Convite Secreto — Amigo Secreto" />
+    <meta property="og:description"
+        content="O sorteio já foi feito! Abra seu link em um lugar reservado para descobrir quem você tirou." />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="🎁 Convite Secreto — Amigo Secreto" />
+    <meta name="twitter:description" content="O sorteio já foi feito! Clique para revelar seu Amigo Secreto." />
+
+    <!-- Favicon SVG embutido -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1a2a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* =====================================================
+       THEMES & DESIGN TOKENS
+       ===================================================== */
+        :root,
+        [data-theme="dark"] {
+            --bg: #0a121d;
+            --bg-gradient:
+                radial-gradient(circle at 12% 8%, rgba(232, 93, 74, 0.16), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(240, 185, 91, 0.14), transparent 38%),
+                radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.08), transparent 45%);
+            --bg-card: rgba(19, 30, 47, 0.9);
+            --bg-surface: rgba(11, 19, 30, 0.74);
+            --bg-input: rgba(8, 14, 23, 0.88);
+            --bg-tabs: rgba(14, 23, 37, 0.94);
+            --bg-modal: #132033;
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.18);
+            --text: #f4f7fb;
+            --text-muted: #98a8be;
+            --primary: #e85d4a;
+            --primary-2: #d9483b;
+            --primary-text: #ffffff;
+            --accent: #f0b95b;
+            --accent-2: #dca039;
+            --accent-text: #1c1304;
+            --accent-soft: rgba(240, 185, 91, 0.15);
+            --emerald: #22c55e;
+            --emerald-soft: rgba(34, 197, 94, 0.16);
+            --emerald-text: #86efac;
+            --info-soft: rgba(56, 189, 248, 0.14);
+            --info-border: rgba(56, 189, 248, 0.34);
+            --info-text: #7dd3fc;
+            --whatsapp: #25d366;
+            --whatsapp-hover: #1ebe5b;
+            --whatsapp-text: #05210e;
+            --danger-bg: rgba(239, 68, 68, 0.14);
+            --danger-border: rgba(239, 68, 68, 0.32);
+            --danger-text: #fca5a5;
+            --gift-box: linear-gradient(145deg, #e85d4a, #b83227);
+            --gift-lid: linear-gradient(145deg, #f36f5d, #c83a2d);
+            --gift-ribbon: linear-gradient(180deg, #fae09e, #dfa03a);
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        [data-theme="christmas"] {
+            --bg: #081c14;
+            --bg-gradient:
+                radial-gradient(circle at 15% 10%, rgba(200, 35, 51, 0.22), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(244, 197, 106, 0.17), transparent 42%),
+                radial-gradient(circle at 50% 100%, rgba(16, 115, 70, 0.28), transparent 50%);
+            --bg-card: rgba(14, 42, 30, 0.9);
+            --bg-surface: rgba(8, 28, 20, 0.74);
+            --bg-input: rgba(6, 22, 15, 0.9);
+            --bg-tabs: rgba(10, 32, 23, 0.95);
+            --bg-modal: #0f2f22;
+            --border: rgba(244, 197, 106, 0.15);
+            --border-strong: rgba(244, 197, 106, 0.3);
+            --text: #faf6ee;
+            --text-muted: #a6c4b3;
+            --primary: #d12c3b;
+            --primary-2: #a81d2a;
+            --primary-text: #ffffff;
+            --accent: #f4c56a;
+            --accent-2: #d49c36;
+            --accent-text: #1c1304;
+            --accent-soft: rgba(244, 197, 106, 0.16);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.16);
+            --emerald-text: #a7f3d0;
+            --info-soft: rgba(56, 189, 248, 0.14);
+            --info-border: rgba(56, 189, 248, 0.34);
+            --info-text: #bae6fd;
+            --whatsapp: #25d366;
+            --whatsapp-hover: #1ebe5b;
+            --whatsapp-text: #05210e;
+            --danger-bg: rgba(248, 113, 113, 0.15);
+            --danger-border: rgba(248, 113, 113, 0.36);
+            --danger-text: #fecaca;
+            --gift-box: linear-gradient(145deg, #c92434, #8f1420);
+            --gift-lid: linear-gradient(145deg, #df3243, #a31927);
+            --gift-ribbon: linear-gradient(180deg, #fce4a6, #d99c30);
+            --shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+            --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        [data-theme="light"] {
+            --bg: #f6f3ee;
+            --bg-gradient:
+                radial-gradient(circle at 12% 8%, rgba(232, 93, 74, 0.11), transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(217, 150, 42, 0.12), transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(22, 163, 74, 0.07), transparent 45%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-surface: #fbf9f6;
+            --bg-input: #ffffff;
+            --bg-tabs: rgba(255, 255, 255, 0.92);
+            --bg-modal: #ffffff;
+            --border: rgba(15, 23, 42, 0.1);
+            --border-strong: rgba(15, 23, 42, 0.19);
+            --text: #142033;
+            --text-muted: #53647a;
+            --primary: #d94b38;
+            --primary-2: #bd3928;
+            --primary-text: #ffffff;
+            --accent: #c98012;
+            --accent-2: #ad6908;
+            --accent-text: #ffffff;
+            --accent-soft: rgba(212, 140, 28, 0.12);
+            --emerald: #16a34a;
+            --emerald-soft: rgba(22, 163, 74, 0.12);
+            --emerald-text: #15803d;
+            --info-soft: rgba(2, 132, 199, 0.09);
+            --info-border: rgba(2, 132, 199, 0.28);
+            --info-text: #0369a1;
+            --whatsapp: #1fb857;
+            --whatsapp-hover: #189e49;
+            --whatsapp-text: #ffffff;
+            --danger-bg: rgba(220, 38, 38, 0.08);
+            --danger-border: rgba(220, 38, 38, 0.25);
+            --danger-text: #b91c1c;
+            --gift-box: linear-gradient(145deg, #d94b38, #a92b1e);
+            --gift-lid: linear-gradient(145deg, #ea5c49, #be3526);
+            --gift-ribbon: linear-gradient(180deg, #fbd77b, #d48c1c);
+            --shadow: 0 18px 42px rgba(20, 32, 51, 0.09);
+            --shadow-sm: 0 4px 14px rgba(20, 32, 51, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient), var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+            transition: background-color 0.28s ease, color 0.28s ease;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 16px 64px;
+        }
+
+        /* =====================================================
+       TOP BAR & THEME SWITCHER
+       ===================================================== */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: var(--text);
+        }
+
+        .version-chip {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border-strong);
+        }
+
+        .theme-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-tabs);
+            border: 1px solid var(--border);
+            padding: 4px;
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .theme-btn:hover {
+            color: var(--text);
+        }
+
+        .theme-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: var(--primary-text);
+        }
+
+        /* =====================================================
+       HERO
+       ===================================================== */
+        .hero {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border-strong);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.95rem, 5vw, 2.95rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            line-height: 1.12;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* =====================================================
+       ALERTS
+       ===================================================== */
+        .alert {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 13px;
+            font-size: 0.87rem;
+            margin-bottom: 16px;
+            border: 1px solid transparent;
+        }
+
+        .alert-body {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .alert-warn {
+            background: var(--accent-soft);
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .alert-success {
+            background: var(--emerald-soft);
+            border-color: rgba(34, 197, 94, 0.32);
+            color: var(--text);
+        }
+
+        .alert-info {
+            background: var(--info-soft);
+            border-color: var(--info-border);
+            color: var(--text);
+        }
+
+        /* =====================================================
+       NAVIGATION TABS
+       ===================================================== */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            background: var(--bg-tabs);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 11px 8px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+            background: rgba(127, 127, 127, 0.08);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: var(--primary-text);
+            box-shadow: 0 6px 16px rgba(217, 75, 56, 0.28);
+        }
+
+        .tab-count {
+            background: rgba(127, 127, 127, 0.22);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+        }
+
+        .tab-btn.active .tab-count {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        /* =====================================================
+       CARDS, FORMS & GRIDS
+       ===================================================== */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .panel {
+            display: none;
+            animation: panelIn 0.26s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes panelIn {
+            from {
+                opacity: 0;
+                transform: translateY(7px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .grid-participant {
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr 0.9fr 1.15fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .grid-exclusions {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        input[type="search"],
+        select,
+        textarea {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 11px 13px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.91rem;
+            outline: none;
+            min-height: 44px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 88px;
+        }
+
+        .checkbox-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: var(--text);
+            cursor: pointer;
+            min-height: 44px;
+            padding: 0 4px;
+            white-space: nowrap;
+        }
+
+        .checkbox-inline input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* =====================================================
+       BUTTONS
+       ===================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 16px;
+            min-height: 44px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.16s ease, filter 0.16s ease, background-color 0.16s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: var(--primary-text);
+            box-shadow: 0 8px 18px rgba(217, 75, 56, 0.26);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: var(--accent-text);
+            box-shadow: 0 8px 18px rgba(212, 140, 28, 0.24);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: var(--whatsapp-text);
+        }
+
+        .btn-whatsapp:hover:not(:disabled) {
+            background: var(--whatsapp-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: rgba(127, 127, 127, 0.1);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: rgba(127, 127, 127, 0.18);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            border: 1px solid var(--danger-border);
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            filter: brightness(1.1);
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            min-height: 36px;
+            font-size: 0.81rem;
+            border-radius: 8px;
+        }
+
+        /* =====================================================
+       LIST ITEMS, TAGS & TOOLBAR
+       ===================================================== */
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 15px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: border-color 0.2s;
+        }
+
+        .item-row:hover {
+            border-color: var(--border-strong);
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            border: 1px solid var(--border-strong);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.94rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .item-main {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .item-name-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .item-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 600;
+        }
+
+        .pill-pending {
+            background: rgba(127, 127, 127, 0.14);
+            color: var(--text-muted);
+        }
+
+        .pill-sent {
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .pill-group {
+            background: var(--info-soft);
+            color: var(--info-text);
+            border: 1px solid var(--info-border);
+        }
+
+        /* Collapsible template editor */
+        .details-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 12px 15px;
+            margin-top: 14px;
+        }
+
+        .details-box summary {
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text);
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .details-box summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .details-box[open] summary {
+            margin-bottom: 12px;
+        }
+
+        .var-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0;
+        }
+
+        .var-chip {
+            font-size: 0.74rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .filter-pills {
+            display: inline-flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-text);
+        }
+
+        .search-box {
+            max-width: 240px;
+            min-height: 36px !important;
+            padding: 7px 12px !important;
+            font-size: 0.85rem !important;
+        }
+
+        /* Progress Bar */
+        .progress-wrap {
+            margin: 16px 0 8px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            height: 10px;
+            background: rgba(127, 127, 127, 0.16);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--whatsapp), var(--accent));
+            width: 0%;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Toggle Switch */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            margin-bottom: 12px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: rgba(127, 127, 127, 0.28);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.25s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .switch input:checked+.slider {
+            background: var(--primary);
+        }
+
+        .switch input:checked+.slider::before {
+            transform: translateX(20px);
+        }
+
+        /* Empty State */
+        .empty {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--text-muted);
+            border: 1px dashed var(--border-strong);
+            border-radius: 13px;
+            margin-top: 14px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer Actions & Site Footer */
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .site-footer {
+            text-align: center;
+            font-size: 0.79rem;
+            color: var(--text-muted);
+            margin-top: 26px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 18, 0.74);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeBg 0.2s ease;
+        }
+
+        @keyframes fadeBg {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            background: var(--bg-modal);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            max-width: 520px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            animation: popModal 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-sm {
+            max-width: 430px;
+        }
+
+        @keyframes popModal {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--bg-modal);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 0.87rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 250;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =====================================================
+       GUEST REVEAL VIEW + ERROR VIEW + ANIMATED GIFT BOX
+       ===================================================== */
+        #reveal-view,
+        #reveal-error-view {
+            display: none;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            position: relative;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        .reveal-card {
+            max-width: 500px;
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-strong);
+            border-radius: 26px;
+            padding: 32px 24px 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        .demo-banner {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-text);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            margin-bottom: 16px;
+        }
+
+        .identity-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border-strong);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .countdown-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .sound-toggle {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: transform 0.15s;
+        }
+
+        .sound-toggle:hover {
+            transform: scale(1.06);
+        }
+
+        /* Animated CSS Gift Box */
+        .gift-stage {
+            position: relative;
+            width: 148px;
+            height: 138px;
+            margin: 4px auto 16px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-glow {
+            position: absolute;
+            left: 50%;
+            top: 52%;
+            width: 120px;
+            height: 120px;
+            transform: translate(-50%, -50%) scale(0.3);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 197, 106, 0.85), rgba(244, 197, 106, 0.15) 55%, transparent 72%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+        }
+
+        .gift-stage.opened .gift-glow {
+            opacity: 1;
+            transform: translate(-50%, -62%) scale(1.75);
+        }
+
+        .gift-box-wrap {
+            position: relative;
+            width: 112px;
+            height: 108px;
+            margin: 22px auto 0;
+            animation: giftFloat 2.8s ease-in-out infinite;
+        }
+
+        .gift-stage.shaking .gift-box-wrap {
+            animation: giftShake 0.42s ease-in-out;
+        }
+
+        .gift-stage.opened .gift-box-wrap {
+            animation: none;
+        }
+
+        @keyframes giftFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        @keyframes giftShake {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            20% {
+                transform: rotate(-7deg) scale(1.04);
+            }
+
+            40% {
+                transform: rotate(7deg) scale(1.06);
+            }
+
+            60% {
+                transform: rotate(-5deg) scale(1.07);
+            }
+
+            80% {
+                transform: rotate(4deg) scale(1.04);
+            }
+
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        .gift-body {
+            position: absolute;
+            bottom: 0;
+            left: 6px;
+            width: 100px;
+            height: 76px;
+            background: var(--gift-box);
+            border-radius: 6px 6px 12px 12px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32), inset 0 6px 12px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+        }
+
+        .gift-body::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 18px;
+            transform: translateX(-50%);
+            background: var(--gift-ribbon);
+        }
+
+        .gift-body::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 14px;
+            transform: translateY(-50%);
+            background: var(--gift-ribbon);
+            opacity: 0.92;
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 112px;
+            height: 28px;
+            background: var(--gift-lid);
+            border-radius: 8px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+            transform-origin: left bottom;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+            z-index: 3;
+        }
+
+        .gift-lid::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 18px;
+            transform: translateX(-50%);
+            background: var(--gift-ribbon);
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 20px;
+        }
+
+        .gift-bow::before,
+        .gift-bow::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 19px;
+            border: 4px solid #f4c56a;
+            border-radius: 50% 50% 10% 50%;
+            top: 0;
+        }
+
+        .gift-bow::before {
+            left: 1px;
+            transform: rotate(-18deg);
+        }
+
+        .gift-bow::after {
+            right: 1px;
+            border-radius: 50% 50% 50% 10%;
+            transform: rotate(18deg);
+        }
+
+        .gift-stage.opened .gift-lid {
+            transform: translate(-18px, -38px) rotate(-32deg);
+        }
+
+        .gift-sparkle {
+            position: absolute;
+            left: 50%;
+            top: 26px;
+            transform: translate(-50%, 10px) scale(0);
+            font-size: 2rem;
+            z-index: 2;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .gift-stage.opened .gift-sparkle {
+            transform: translate(-50%, -26px) scale(1.15);
+            opacity: 1;
+        }
+
+        .reveal-greeting {
+            font-size: 0.84rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 6px;
+        }
+
+        .reveal-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.65rem, 6vw, 2.05rem);
+            margin-bottom: 8px;
+        }
+
+        .secret-box {
+            margin: 20px 0 14px;
+            padding: 24px 18px;
+            border-radius: 18px;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--accent);
+            display: none;
+            animation: secretPop 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes secretPop {
+            from {
+                opacity: 0;
+                transform: scale(0.84) translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .secret-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .secret-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.9rem, 7.5vw, 2.6rem);
+            color: var(--accent);
+            font-weight: 800;
+            line-height: 1.18;
+            word-break: break-word;
+        }
+
+        .wishlist-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: var(--accent-soft);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: var(--text);
+            display: none;
+        }
+
+        .event-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .detail-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .detail-chip span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .detail-chip strong {
+            font-size: 0.89rem;
+            color: var(--text);
+            word-break: break-word;
+        }
+
+        /* =====================================================
+       ACCESSIBILITY: REDUCED MOTION
+       ===================================================== */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* =====================================================
+       RESPONSIVE MOBILE LAYOUT
+       ===================================================== */
+        @media (max-width: 820px) {
+            .grid-participant {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .grid-participant button[type="submit"] {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 14px 12px 60px;
+            }
+
+            .card {
+                padding: 18px 15px;
+                border-radius: 16px;
+            }
+
+            .tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-participant,
+            .grid-exclusions {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-inline {
+                min-height: 32px;
+            }
+
+            .item-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .item-actions {
+                justify-content: stretch;
+            }
+
+            .item-actions .btn {
+                flex: 1;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .event-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                justify-content: center;
+            }
+
+            .footer-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .footer-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================
+       ORGANIZER VIEW
+       ===================================================== -->
+    <div id="organizer-view" class="container">
+        <div class="topbar">
+            <div class="brand-mini">
+                🎁 Amigo Secreto Pro <span class="version-chip">v3.0</span>
+            </div>
+            <div class="theme-switcher" role="group" aria-label="Escolher tema visual">
+                <button type="button" class="theme-btn active" data-theme-choice="dark">🌙 Noite</button>
+                <button type="button" class="theme-btn" data-theme-choice="christmas">🎄 Natal</button>
+                <button type="button" class="theme-btn" data-theme-choice="light">☀️ Claro</button>
+            </div>
+        </div>
+
+        <header class="hero">
+            <div class="badge">🔒 Sorteio Blindado • Zero Spoiler • 100% Privado</div>
+            <h1>Amigo Secreto Pro</h1>
+            <p>Organize o sorteio com regras inteligentes, grupos de família e convites animados no WhatsApp — sem nunca
+                descobrir quem tirou quem.</p>
+        </header>
+
+        <div id="file-protocol-warning" class="alert alert-warn" style="display:none;">
+            <div class="alert-body">
+                <div>⚠️</div>
+                <div>
+                    <strong>Arquivo aberto localmente (<code>file://</code>).</strong>
+                    Você pode testar tudo aqui, mas para os links abrirem no celular dos seus amigos, publique este
+                    arquivo no <strong>GitHub Pages</strong>, <strong>Netlify</strong> ou <strong>Vercel</strong>.
+                </div>
+            </div>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Etapas do sorteio">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-evento"
+                data-tab="evento">
+                1. Evento
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-participantes"
+                data-tab="participantes">
+                2. Participantes <span class="tab-count" id="count-participants">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-restricoes"
+                data-tab="restricoes">
+                3. Restrições <span class="tab-count" id="count-exclusions">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-envios"
+                data-tab="envios">
+                4. Envios <span class="tab-count" id="count-sent">0/0</span>
+            </button>
+        </nav>
+
+        <!-- TAB 1: EVENTO -->
+        <section id="panel-evento" class="panel active" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Detalhes do Evento</div>
+                        <div class="card-subtitle">Essas informações e o tema escolhido aparecem no convite animado dos
+                            participantes.</div>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-demo-preview">🎁 Testar tela do
+                        convidado</button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="event-name">Nome do Evento</label>
+                        <input type="text" id="event-name" maxlength="80"
+                            placeholder="Ex: Amigo Secreto da Família 2026" />
+                    </div>
+                    <div class="field">
+                        <label for="event-budget">Valor sugerido do presente</label>
+                        <input type="text" id="event-budget" maxlength="60" placeholder="Ex: R$ 50 a R$ 80" />
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-top: 14px;">
+                    <div class="field">
+                        <label for="event-date">Data da troca</label>
+                        <input type="date" id="event-date" />
+                    </div>
+                    <div class="field">
+                        <label for="event-time">Horário (opcional)</label>
+                        <input type="time" id="event-time" />
+                    </div>
+                    <div class="field">
+                        <label for="event-location">Local</label>
+                        <input type="text" id="event-location" maxlength="90"
+                            placeholder="Ex: Casa da vó / Escritório" />
+                    </div>
+                </div>
+
+                <div class="field" style="margin-top: 14px;">
+                    <label for="event-notes">Regras ou recado extra (opcional)</label>
+                    <textarea id="event-notes" maxlength="320"
+                        placeholder="Ex: Levar o presente embrulhado sem nome por fora!"></textarea>
+                </div>
+
+                <div class="footer-actions">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-ghost btn-sm" id="btn-export-backup">💾 Salvar
+                            Backup</button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="btn-import-backup">📂 Restaurar
+                            Backup</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all">🗑️ Novo Evento</button>
+                        <input type="file" id="import-file-input" accept="application/json" style="display:none;" />
+                    </div>
+                    <button type="button" class="btn btn-primary" data-go-tab="participantes">Próximo: Participantes
+                        →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: PARTICIPANTES -->
+        <section id="panel-participantes" class="panel" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Lista de Participantes</div>
+                        <div class="card-subtitle">Cadastre um por um, cole uma lista ou agrupe por família/equipe para
+                            bloqueios automáticos.</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-gold btn-sm" id="btn-open-bulk">📋 Colar vários</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btn-clear-participants">Limpar
+                            lista</button>
+                    </div>
+                </div>
+
+                <form id="add-participant-form" class="grid-participant">
+                    <div class="field">
+                        <label for="p-name">Nome *</label>
+                        <input type="text" id="p-name" maxlength="60" placeholder="Ex: Ana" required />
+                    </div>
+                    <div class="field">
+                        <label for="p-phone">WhatsApp (opcional)</label>
+                        <input type="tel" id="p-phone" maxlength="25" placeholder="DDD + número" />
+                    </div>
+                    <div class="field">
+                        <label for="p-group">Grupo/Família (opc.)</label>
+                        <input type="text" id="p-group" list="group-suggestions" maxlength="40"
+                            placeholder="Ex: Casal 1, TI..." />
+                        <datalist id="group-suggestions"></datalist>
+                    </div>
+                    <div class="field">
+                        <label for="p-wish">Dica de presente (opc.)</label>
+                        <input type="text" id="p-wish" maxlength="120" placeholder="Ex: Perfume, camiseta M..." />
+                    </div>
+                    <button type="submit" class="btn btn-primary">+ Adicionar</button>
+                </form>
+
+                <div id="participants-list" class="list"></div>
+
+                <div class="footer-actions">
+                    <button type="button" class="btn btn-ghost" data-go-tab="evento">← Evento</button>
+                    <button type="button" class="btn btn-primary" data-go-tab="restricoes">Próximo: Restrições
+                        →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: RESTRIÇÕES -->
+        <section id="panel-restricoes" class="panel" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Regras & Restrições</div>
+                        <div class="card-subtitle">Impeça casais, familiares ou colegas específicos de se tirarem no
+                            sorteio.</div>
+                    </div>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div style="font-weight:600; font-size:0.93rem;">Evitar pares espelhados (A ↔ B)</div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);">
+                            Impede que duas pessoas tirem uma à outra ao mesmo tempo, deixando a revelação mais
+                            dinâmica.
+                        </div>
+                    </div>
+                    <label class="switch" aria-label="Evitar pares espelhados">
+                        <input type="checkbox" id="toggle-avoid-mutual" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div style="font-weight:600; font-size:0.93rem;">Bloquear sorteio dentro do mesmo Grupo/Família
+                        </div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);" id="group-rule-summary">
+                            Pessoas com o mesmo nome de Grupo/Família não poderão se tirar.
+                        </div>
+                    </div>
+                    <label class="switch" aria-label="Bloquear sorteio dentro do mesmo grupo">
+                        <input type="checkbox" id="toggle-avoid-same-group" checked />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <form id="add-exclusion-form" class="grid-exclusions" style="margin-top: 16px;">
+                    <div class="field">
+                        <label for="ex-from">Quem sorteia</label>
+                        <select id="ex-from"></select>
+                    </div>
+                    <div class="field">
+                        <label for="ex-to">NÃO pode tirar</label>
+                        <select id="ex-to"></select>
+                    </div>
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="ex-mutual" checked />
+                        Bloquear os dois lados
+                    </label>
+                    <button type="submit" class="btn btn-primary">+ Bloquear</button>
+                </form>
+
+                <div id="exclusions-list" class="list"></div>
+
+                <div class="footer-actions">
+                    <button type="button" class="btn btn-ghost" data-go-tab="participantes">← Participantes</button>
+                    <button type="button" class="btn btn-gold" data-go-tab="envios">Ir para Sorteio & Envios 🎲</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SORTEIO & ENVIOS -->
+        <section id="panel-envios" class="panel" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Painel Blindado de Envios</div>
+                        <div class="card-subtitle">Os pares ficam codificados no fragmento da URL — você envia os
+                            convites sem ver nenhum resultado.</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-gold" id="btn-run-draw">🎲 Sortear Agora</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btn-reset-draw"
+                            style="display:none;">Refazer Sorteio</button>
+                    </div>
+                </div>
+
+                <div id="draw-empty-state" class="empty">
+                    <div style="font-size:2.2rem; margin-bottom:8px;">🎁</div>
+                    <strong>Nenhum sorteio ativo ainda.</strong>
+                    <p style="margin-top:6px;">Cadastre pelo menos 3 participantes e clique em <strong>"Sortear
+                            Agora"</strong> para gerar os links secretos.</p>
+                </div>
+
+                <div id="draw-active-area" style="display:none;">
+                    <div id="draw-event-stale-banner" class="alert alert-warn" style="display:none;">
+                        <div class="alert-body">
+                            <div>🔄</div>
+                            <div>
+                                <strong>Detalhes do evento ou tema foram alterados.</strong>
+                                Atualize os links para refletir as novidades mantendo exatamente os mesmos pares
+                                sorteados.
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-gold btn-sm" id="btn-sync-event-links">Atualizar links (sem
+                            spoiler)</button>
+                    </div>
+
+                    <div id="draw-rules-stale-banner" class="alert alert-warn" style="display:none;">
+                        <div class="alert-body">
+                            <div>⚠️</div>
+                            <div>
+                                <strong>As restrições foram alteradas após o sorteio.</strong>
+                                Para aplicar as novas regras, refaça o sorteio antes de enviar os links.
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm" id="btn-redraw-rules">Refazer com novas
+                            regras</button>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <div class="alert-body">
+                            <div>🛡️</div>
+                            <div>
+                                <strong>Sorteio auditado e blindado!</strong>
+                                <div id="audit-summary-text"
+                                    style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="details-box">
+                        <summary>
+                            <span>✍️ Personalizar mensagem do convite</span>
+                            <span style="font-size:0.76rem; color:var(--text-muted);">Expandir ▾</span>
+                        </summary>
+                        <div class="field">
+                            <label for="msg-template">Texto enviado junto com o link</label>
+                            <textarea id="msg-template" rows="4"></textarea>
+                        </div>
+                        <div class="var-chips">
+                            <button type="button" class="var-chip" data-insert-var="{nome}">+ {nome}</button>
+                            <button type="button" class="var-chip" data-insert-var="{evento}">+ {evento}</button>
+                            <button type="button" class="var-chip" data-insert-var="{link}">+ {link}</button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-template"
+                                style="margin-left:auto;">Restaurar padrão</button>
+                        </div>
+                    </details>
+
+                    <div class="progress-wrap">
+                        <div class="progress-top">
+                            <span>Progresso dos envios</span>
+                            <strong id="progress-label">0 de 0 enviados</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+                        <div class="filter-pills" role="group" aria-label="Filtrar envios">
+                            <button type="button" class="filter-pill active" data-filter="all">Todos</button>
+                            <button type="button" class="filter-pill" data-filter="pending">Pendentes</button>
+                            <button type="button" class="filter-pill" data-filter="sent">Enviados</button>
+                        </div>
+                        <input type="search" id="draw-search" class="search-box" placeholder="Buscar participante..."
+                            aria-label="Buscar participante" />
+                    </div>
+
+                    <div id="draw-links-list" class="list"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            🔒 <strong>100% no seu navegador:</strong> nenhum nome, telefone ou sorteio é enviado para servidores
+            externos. Os links usam fragmento local (<code>#s=</code>) para máxima privacidade.
+        </footer>
+    </div>
+
+    <!-- =====================================================
+       GUEST REVEAL VIEW
+       ===================================================== -->
+    <div id="reveal-view">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="reveal-card">
+            <button type="button" class="sound-toggle" id="btn-sound-toggle" title="Ativar ou silenciar som"
+                aria-label="Ativar ou silenciar som">🔊</button>
+
+            <div id="reveal-demo-banner" class="demo-banner" style="display:none;">
+                🧪 <strong>Modo Demonstração</strong> — Exemplo fictício para testar a animação, o som e o tema
+                escolhido.
+            </div>
+
+            <div class="identity-pill">
+                🔒 Link exclusivo para <span id="reveal-identity-badge">Participante</span>
+            </div>
+
+            <div class="gift-stage" id="gift-stage" role="button" tabindex="0"
+                aria-label="Abrir presente do Amigo Secreto">
+                <div class="gift-glow"></div>
+                <div class="gift-sparkle">✨</div>
+                <div class="gift-box-wrap">
+                    <div class="gift-lid">
+                        <div class="gift-bow"></div>
+                    </div>
+                    <div class="gift-body"></div>
+                </div>
+            </div>
+
+            <div class="reveal-greeting" id="reveal-event-name">Amigo Secreto</div>
+            <h2 class="reveal-title">Olá, <span id="reveal-giver">Participante</span>!</h2>
+            <div id="reveal-countdown" class="countdown-pill" style="display:none;"></div>
+
+            <p id="reveal-instruction" style="color: var(--text-muted); font-size: 0.9rem; margin: 12px 0 18px;">
+                Certifique-se de que ninguém está olhando sua tela e toque no presente para abrir.
+            </p>
+
+            <button type="button" class="btn btn-gold" id="btn-reveal-secret"
+                style="width:100%; padding:14px; font-size:0.98rem;">
+                🎁 Abrir meu Amigo Secreto
+            </button>
+
+            <div class="secret-box" id="secret-box" aria-live="polite">
+                <div class="secret-label">Você tirou:</div>
+                <div class="secret-name" id="reveal-receiver">---</div>
+                <div class="wishlist-box" id="reveal-wishlist"></div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-wish"
+                    style="display:none; margin-top:10px;">
+                    📋 Copiar dica de presente
+                </button>
+            </div>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-hide-secret"
+                style="display:none; margin: 0 auto 8px;">
+                🙈 Fechar e esconder resultado
+            </button>
+
+            <div class="event-details-grid" id="reveal-details"></div>
+
+            <div id="reveal-notes-box"
+                style="display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--bg-surface); border:1px solid var(--border); font-size:0.86rem; color:var(--text-muted); text-align:left;">
+            </div>
+
+            <div
+                style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-add-calendar" style="display:none;">📅 Salvar
+                    na Agenda (.ics)</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-exit-demo" style="display:none;">← Voltar
+                    ao Painel</button>
+                <a class="btn btn-ghost btn-sm" id="btn-create-own" href="#">Criar meu próprio sorteio</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+       INVALID LINK ERROR VIEW
+       ===================================================== -->
+    <div id="reveal-error-view">
+        <div class="reveal-card">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🔗</div>
+            <div class="reveal-greeting">Convite incompleto</div>
+            <h2 class="reveal-title">Ops! Link inválido</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin: 10px 0 22px;">
+                Este link de Amigo Secreto parece estar corrompido ou cortado pela metade. Peça ao organizador para
+                enviar o convite novamente.
+            </p>
+            <a class="btn btn-primary" id="btn-error-home" href="#">Ir para o Amigo Secreto Pro</a>
+        </div>
+    </div>
+
+    <!-- =====================================================
+       MODAL: BULK IMPORT
+       ===================================================== -->
+    <div class="modal-backdrop" id="bulk-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-modal-title">
+        <div class="modal">
+            <div class="card-title" id="bulk-modal-title" style="margin-bottom:6px;">Colar vários participantes</div>
+            <div class="card-subtitle" style="margin-bottom:14px;">
+                Cole um nome por linha (ou direto de uma planilha). Opcional: separe com vírgula ou ponto e vírgula na
+                ordem
+                <code>Nome, WhatsApp, Grupo, Dica</code>.
+            </div>
+            <textarea id="bulk-textarea" rows="8"
+                placeholder="Ana, 75999998888, Família Silva, Livro&#10;Carlos, , Família Silva, Perfume&#10;Mariana&#10;Pedro"></textarea>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost" id="btn-close-bulk">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-confirm-bulk">Importar Nomes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+       MODAL: EDIT PARTICIPANT
+       ===================================================== -->
+    <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="modal">
+            <div class="card-title" id="edit-modal-title" style="margin-bottom:4px;">Editar Participante</div>
+            <div class="card-subtitle" id="edit-modal-note" style="margin-bottom:16px;">
+                Atualize os dados do participante abaixo.
+            </div>
+            <form id="edit-participant-form" style="display:flex; flex-direction:column; gap:12px;">
+                <input type="hidden" id="edit-p-id" />
+                <div class="field">
+                    <label for="edit-p-name">Nome *</label>
+                    <input type="text" id="edit-p-name" maxlength="60" required />
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="edit-p-phone">WhatsApp (opcional)</label>
+                        <input type="tel" id="edit-p-phone" maxlength="25" placeholder="DDD + número" />
+                    </div>
+                    <div class="field">
+                        <label for="edit-p-group">Grupo/Família (opcional)</label>
+                        <input type="text" id="edit-p-group" list="group-suggestions" maxlength="40"
+                            placeholder="Ex: Casal 1" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="edit-p-wish">Dica de presente (opcional)</label>
+                    <input type="text" id="edit-p-wish" maxlength="120" placeholder="Ex: Perfume, camiseta M..." />
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-ghost" id="btn-close-edit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================
+       MODAL: CUSTOM DIALOG (CONFIRM / ALERT)
+       ===================================================== -->
+    <div class="modal-backdrop" id="dialog-modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="modal modal-sm">
+            <div class="card-title" id="dialog-title" style="margin-bottom:8px;">Confirmar ação</div>
+            <p id="dialog-message" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;"></p>
+            <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost" id="dialog-cancel">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="dialog-confirm">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const STORAGE_KEY = "amigo_secreto_pro_v3_state";
+            const LEGACY_STORAGE_KEY = "amigo_secreto_pro_v2_state";
+            const SOUND_KEY = "amigo_secreto_pro_sound";
+            const CIPHER_KEY_V2 = "AmigoSecretoPro#v2!2026Blindado";
+            const CIPHER_KEY_V3 = "AmigoSecretoPro#v3!BlindadoZeroSpoiler";
+            const PAYLOAD_MAGIC_V3 = 0x53; // 'S'
+
+            const DEFAULT_MESSAGE_TEMPLATE =
+                "🎁 Olá, {nome}!\n\nO sorteio do *{evento}* já foi feito!\n\nAbra seu link secreto em um lugar reservado para descobrir quem você tirou 👀:\n\n{link}";
+
+            const THEME_COLORS = {
+                dark: "#0a121d",
+                christmas: "#081c14",
+                light: "#f6f3ee"
+            };
+
+            function createDefaultState() {
+                return {
+                    schemaVersion: 3,
+                    theme: "dark",
+                    event: {
+                        name: "Amigo Secreto",
+                        budget: "",
+                        date: "",
+                        time: "",
+                        location: "",
+                        notes: ""
+                    },
+                    messageTemplate: DEFAULT_MESSAGE_TEMPLATE,
+                    participants: [], // { id, name, phone, group, wish }
+                    exclusions: [],   // { id, fromId, toId }
+                    avoidMutual: true,
+                    avoidSameGroup: true,
+                    draw: null        // { createdAt, eventHash, rulesHash, audit, entries: [{ giverId, giverName, phone, token, sent }] }
+                };
+            }
+
+            let state = createDefaultState();
+            let drawFilter = "all";
+            let drawSearchQuery = "";
+            let soundEnabled = localStorage.getItem(SOUND_KEY) !== "0";
+            let audioCtx = null;
+            let confettiFrame = null;
+            let activeRevealPayload = null;
+
+            // =====================================================
+            // UTILITIES, SANITIZATION & HASHING
+            // =====================================================
+            function escapeHtml(str = "") {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function normalizeText(str = "") {
+                return String(str).trim().replace(/\s+/g, " ");
+            }
+
+            function uid() {
+                const arr = new Uint8Array(6);
+                crypto.getRandomValues(arr);
+                return Array.from(arr, b => b.toString(16).padStart(2, "0")).join("");
+            }
+
+            function fnv1a32(bytes) {
+                let hash = 0x811c9dc5;
+                for (let i = 0; i < bytes.length; i++) {
+                    hash ^= bytes[i];
+                    hash = Math.imul(hash, 0x01000193) >>> 0;
+                }
+                return hash >>> 0;
+            }
+
+            function hashString(str) {
+                return fnv1a32(new TextEncoder().encode(str)).toString(16);
+            }
+
+            function getEventSnapshotHash() {
+                return hashString(JSON.stringify({
+                    theme: state.theme,
+                    event: state.event
+                }));
+            }
+
+            function getRulesSnapshotHash() {
+                const sortedEx = state.exclusions
+                    .map(e => `${e.fromId}->${e.toId}`)
+                    .sort();
+                const groups = state.participants
+                    .map(p => `${p.id}:${(p.group || "").toLowerCase()}`)
+                    .sort();
+                return hashString(JSON.stringify({
+                    avoidMutual: !!state.avoidMutual,
+                    avoidSameGroup: !!state.avoidSameGroup,
+                    sortedEx,
+                    groups
+                }));
+            }
+
+            function cryptoRandomInt(max) {
+                if (max <= 1) return 0;
+                const limit = Math.floor(0xffffffff / max) * max;
+                const buf = new Uint32Array(1);
+                let val;
+                do {
+                    crypto.getRandomValues(buf);
+                    val = buf[0];
+                } while (val >= limit);
+                return val % max;
+            }
+
+            function cryptoShuffle(array) {
+                const arr = array.slice();
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = cryptoRandomInt(i + 1);
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            function bytesToBase64Url(bytes) {
+                let bin = "";
+                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+            }
+
+            function base64UrlToBytes(token) {
+                let b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+                while (b64.length % 4) b64 += "=";
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return bytes;
+            }
+
+            // Compact payload + 4-byte random salt + 4-byte FNV-1a integrity checksum
+            function encodePayload(rawObj) {
+                const compact = {};
+                for (const [k, v] of Object.entries(rawObj)) {
+                    if (v !== "" && v !== null && v !== undefined) compact[k] = v;
+                }
+                const plain = new TextEncoder().encode(JSON.stringify(compact));
+                const checksum = fnv1a32(plain);
+                const salt = new Uint8Array(4);
+                crypto.getRandomValues(salt);
+                const keyBytes = new TextEncoder().encode(CIPHER_KEY_V3);
+
+                // Header: [magic(1), salt(4), checksum(4)] + cipher(plain.length)
+                const out = new Uint8Array(9 + plain.length);
+                out[0] = PAYLOAD_MAGIC_V3;
+                out.set(salt, 1);
+                out[5] = (checksum >>> 24) & 0xff;
+                out[6] = (checksum >>> 16) & 0xff;
+                out[7] = (checksum >>> 8) & 0xff;
+                out[8] = checksum & 0xff;
+
+                for (let i = 0; i < plain.length; i++) {
+                    const k = keyBytes[i % keyBytes.length];
+                    const s = salt[i % 4];
+                    const mix = ((i * 73 + salt[(i + 1) % 4]) & 0xff);
+                    out[9 + i] = plain[i] ^ k ^ s ^ mix;
+                }
+                return bytesToBase64Url(out);
+            }
+
+            function decodeLegacyV2(data) {
+                if (data.length < 3) throw new Error("Token curto");
+                const s0 = data[0], s1 = data[1];
+                const keyBytes = new TextEncoder().encode(CIPHER_KEY_V2);
+                const out = new Uint8Array(data.length - 2);
+                for (let i = 0; i < out.length; i++) {
+                    const k = keyBytes[i % keyBytes.length];
+                    const s = (i % 2 === 0) ? s0 : s1;
+                    out[i] = data[i + 2] ^ k ^ s ^ ((i * 31) & 0xff);
+                }
+                return JSON.parse(new TextDecoder().decode(out));
+            }
+
+            function decodePayload(token) {
+                const data = base64UrlToBytes(token.trim());
+                if (data.length >= 10 && data[0] === PAYLOAD_MAGIC_V3) {
+                    const salt = data.slice(1, 5);
+                    const expectedSum = (
+                        ((data[5] << 24) >>> 0) |
+                        (data[6] << 16) |
+                        (data[7] << 8) |
+                        data[8]
+                    ) >>> 0;
+                    const keyBytes = new TextEncoder().encode(CIPHER_KEY_V3);
+                    const plain = new Uint8Array(data.length - 9);
+                    for (let i = 0; i < plain.length; i++) {
+                        const k = keyBytes[i % keyBytes.length];
+                        const s = salt[i % 4];
+                        const mix = ((i * 73 + salt[(i + 1) % 4]) & 0xff);
+                        plain[i] = data[9 + i] ^ k ^ s ^ mix;
+                    }
+                    if (fnv1a32(plain) !== expectedSum) {
+                        throw new Error("Checksum inválido");
+                    }
+                    return JSON.parse(new TextDecoder().decode(plain));
+                }
+                // Fallback para links criados na v2.0
+                return decodeLegacyV2(data);
+            }
+
+            function formatPhoneForWhatsApp(raw) {
+                const trimmed = (raw || "").trim();
+                const digits = trimmed.replace(/\D/g, "");
+                if (!digits) return "";
+                if (trimmed.startsWith("+")) return digits;
+                if (digits.length === 10 || digits.length === 11) return "55" + digits;
+                return digits;
+            }
+
+            function formatPhoneDisplay(raw) {
+                const trimmed = (raw || "").trim();
+                if (!trimmed) return "";
+                if (trimmed.startsWith("+")) return trimmed;
+                const d = trimmed.replace(/\D/g, "");
+                if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+                if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+                return trimmed;
+            }
+
+            function formatDateBR(iso) {
+                if (!iso) return "";
+                const [y, m, d] = iso.split("-");
+                return (y && m && d) ? `${d}/${m}/${y}` : iso;
+            }
+
+            function getDaysUntil(iso) {
+                if (!iso) return null;
+                const [y, m, d] = iso.split("-").map(Number);
+                if (!y || !m || !d) return null;
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const target = new Date(y, m - 1, d);
+                return Math.round((target - today) / 86400000);
+            }
+
+            function getBaseUrl() {
+                return window.location.href.split(/[?#]/)[0];
+            }
+
+            function getSecretTokenFromUrl() {
+                const hash = window.location.hash || "";
+                if (hash.startsWith("#s=")) return decodeURIComponent(hash.slice(3));
+                const params = new URLSearchParams(window.location.search);
+                return params.get("s");
+            }
+
+            // =====================================================
+            // UI HELPERS: TOAST, CUSTOM DIALOG, THEME, AUDIO
+            // =====================================================
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById("toast");
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+            }
+
+            let dialogResolver = null;
+            function openDialog({ title, message, confirmText = "Confirmar", cancelText = "Cancelar", danger = false, alertOnly = false }) {
+                return new Promise(resolve => {
+                    dialogResolver = resolve;
+                    const modal = document.getElementById("dialog-modal");
+                    const btnConfirm = document.getElementById("dialog-confirm");
+                    const btnCancel = document.getElementById("dialog-cancel");
+
+                    document.getElementById("dialog-title").textContent = title;
+                    document.getElementById("dialog-message").textContent = message;
+                    btnConfirm.textContent = confirmText;
+                    btnCancel.textContent = cancelText;
+                    btnCancel.style.display = alertOnly ? "none" : "inline-flex";
+
+                    btnConfirm.className = danger ? "btn btn-danger" : "btn btn-primary";
+                    modal.classList.add("open");
+                    btnConfirm.focus();
+                });
+            }
+
+            function closeDialog(result) {
+                document.getElementById("dialog-modal").classList.remove("open");
+                if (dialogResolver) {
+                    const fn = dialogResolver;
+                    dialogResolver = null;
+                    fn(result);
+                }
+            }
+
+            function applyTheme(themeName) {
+                const valid = ["dark", "christmas", "light"].includes(themeName) ? themeName : "dark";
+                document.documentElement.setAttribute("data-theme", valid);
+                const metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) metaTheme.setAttribute("content", THEME_COLORS[valid]);
+                document.querySelectorAll(".theme-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.themeChoice === valid);
+                });
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {
+                    console.warn("Erro ao salvar no navegador:", e);
+                }
+            }
+
+            function sanitizeImportedState(parsed) {
+                const base = createDefaultState();
+                if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.participants)) {
+                    throw new Error("Estrutura de backup inválida.");
+                }
+
+                const participants = parsed.participants
+                    .filter(p => p && typeof p.name === "string" && normalizeText(p.name))
+                    .map(p => ({
+                        id: typeof p.id === "string" && p.id ? p.id : uid(),
+                        name: normalizeText(p.name).slice(0, 60),
+                        phone: typeof p.phone === "string" ? p.phone.trim().slice(0, 25) : "",
+                        group: typeof p.group === "string" ? normalizeText(p.group).slice(0, 40) : "",
+                        wish: typeof p.wish === "string" ? p.wish.trim().slice(0, 120) : ""
+                    }));
+
+                const validIds = new Set(participants.map(p => p.id));
+                const exclusions = Array.isArray(parsed.exclusions)
+                    ? parsed.exclusions
+                        .filter(e => e && validIds.has(e.fromId) && validIds.has(e.toId) && e.fromId !== e.toId)
+                        .map(e => ({
+                            id: typeof e.id === "string" && e.id ? e.id : uid(),
+                            fromId: e.fromId,
+                            toId: e.toId
+                        }))
+                    : [];
+
+                const event = {
+                    name: typeof parsed.event?.name === "string" ? parsed.event.name.slice(0, 80) : base.event.name,
+                    budget: typeof parsed.event?.budget === "string" ? parsed.event.budget.slice(0, 60) : "",
+                    date: typeof parsed.event?.date === "string" ? parsed.event.date : "",
+                    time: typeof parsed.event?.time === "string" ? parsed.event.time : "",
+                    location: typeof parsed.event?.location === "string" ? parsed.event.location.slice(0, 90) : "",
+                    notes: typeof parsed.event?.notes === "string" ? parsed.event.notes.slice(0, 320) : ""
+                };
+
+                let draw = null;
+                if (parsed.draw && Array.isArray(parsed.draw.entries) && parsed.draw.entries.length > 0) {
+                    draw = {
+                        createdAt: Number(parsed.draw.createdAt) || Date.now(),
+                        eventHash: parsed.draw.eventHash || "",
+                        rulesHash: parsed.draw.rulesHash || "",
+                        audit: parsed.draw.audit || null,
+                        entries: parsed.draw.entries
+                            .filter(en => en && typeof en.giverName === "string" && typeof en.token === "string")
+                            .map(en => ({
+                                giverId: en.giverId || "",
+                                giverName: en.giverName,
+                                phone: en.phone || "",
+                                token: en.token,
+                                sent: !!en.sent
+                            }))
+                    };
+                }
+
+                return {
+                    schemaVersion: 3,
+                    theme: ["dark", "christmas", "light"].includes(parsed.theme) ? parsed.theme : "dark",
+                    event,
+                    messageTemplate: typeof parsed.messageTemplate === "string" && parsed.messageTemplate.trim()
+                        ? parsed.messageTemplate
+                        : DEFAULT_MESSAGE_TEMPLATE,
+                    participants,
+                    exclusions,
+                    avoidMutual: parsed.avoidMutual !== undefined ? !!parsed.avoidMutual : true,
+                    avoidSameGroup: parsed.avoidSameGroup !== undefined ? !!parsed.avoidSameGroup : true,
+                    draw
+                };
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+                    if (raw) {
+                        state = sanitizeImportedState(JSON.parse(raw));
+                    }
+                } catch (e) {
+                    console.warn("Estado salvo ignorado:", e);
+                    state = createDefaultState();
+                }
+            }
+
+            function playCelebrationChime() {
+                if (!soundEnabled) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    if (!audioCtx) audioCtx = new AudioCtx();
+                    if (audioCtx.state === "suspended") audioCtx.resume();
+
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    const now = audioCtx.currentTime;
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(freq, now + i * 0.085);
+                        gain.gain.setValueAtTime(0.001, now + i * 0.085);
+                        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.085 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.42);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.085);
+                        osc.stop(now + i * 0.085 + 0.45);
+                    });
+                } catch (_) { }
+            }
+
+            // =====================================================
+            // SECRET SANTA SOLVER (CSPRNG + MRV BACKTRACKING + AUDIT)
+            // =====================================================
+            function buildBlockedSet(participants, exclusions, avoidSameGroup) {
+                const blocked = new Set(exclusions.map(e => `${e.fromId}->${e.toId}`));
+                let groupBlocks = 0;
+
+                if (avoidSameGroup) {
+                    for (let i = 0; i < participants.length; i++) {
+                        const gi = (participants[i].group || "").toLowerCase();
+                        if (!gi) continue;
+                        for (let j = i + 1; j < participants.length; j++) {
+                            const gj = (participants[j].group || "").toLowerCase();
+                            if (gi === gj) {
+                                const k1 = `${participants[i].id}->${participants[j].id}`;
+                                const k2 = `${participants[j].id}->${participants[i].id}`;
+                                if (!blocked.has(k1)) { blocked.add(k1); groupBlocks++; }
+                                if (!blocked.has(k2)) { blocked.add(k2); groupBlocks++; }
+                            }
+                        }
+                    }
+                }
+                return { blocked, groupBlocks };
+            }
+
+            function verifyDrawIntegrity(participants, assignment, blocked, avoidMutual) {
+                const n = participants.length;
+                const givers = Object.keys(assignment);
+                if (givers.length !== n) return false;
+
+                const receivers = new Set();
+                for (const p of participants) {
+                    const r = assignment[p.id];
+                    if (!r || r === p.id) return false;
+                    if (blocked.has(`${p.id}->${r}`)) return false;
+                    if (avoidMutual && assignment[r] === p.id) return false;
+                    receivers.add(r);
+                }
+                return receivers.size === n;
+            }
+
+            function generateSecretSantaPairs(participants, exclusions, avoidMutual, avoidSameGroup) {
+                const n = participants.length;
+                if (n < 3) {
+                    return { ok: false, error: "Cadastre pelo menos 3 participantes para realizar o sorteio." };
+                }
+
+                const ids = participants.map(p => p.id);
+                const { blocked, groupBlocks } = buildBlockedSet(participants, exclusions, avoidSameGroup);
+
+                const allowed = {};
+                for (const u of ids) {
+                    allowed[u] = ids.filter(v => v !== u && !blocked.has(`${u}->${v}`));
+                    if (allowed[u].length === 0) {
+                        const p = participants.find(x => x.id === u);
+                        return {
+                            ok: false,
+                            error: `${p.name} ficou sem opções disponíveis por causa das restrições ou do grupo cadastrado.`
+                        };
+                    }
+                }
+
+                const assignment = {};
+                const used = new Set();
+                let steps = 0;
+                const MAX_STEPS = 80000;
+
+                function solve(assignedCount) {
+                    if (assignedCount === n) return true;
+                    if (++steps > MAX_STEPS) return false;
+
+                    let bestU = null;
+                    let bestCandidates = null;
+                    let minLen = Infinity;
+
+                    for (const u of cryptoShuffle(ids)) {
+                        if (assignment[u] !== undefined) continue;
+                        const cands = allowed[u].filter(v => {
+                            if (used.has(v)) return false;
+                            if (avoidMutual && assignment[v] === u) return false;
+                            return true;
+                        });
+                        if (cands.length === 0) return false;
+                        if (cands.length < minLen) {
+                            minLen = cands.length;
+                            bestU = u;
+                            bestCandidates = cands;
+                            if (minLen === 1) break;
+                        }
+                    }
+
+                    for (const v of cryptoShuffle(bestCandidates)) {
+                        assignment[bestU] = v;
+                        used.add(v);
+                        if (solve(assignedCount + 1)) return true;
+                        delete assignment[bestU];
+                        used.delete(v);
+                    }
+                    return false;
+                }
+
+                if (!solve(0)) {
+                    return {
+                        ok: false,
+                        error: "Não foi possível combinar todas as restrições juntas. Remova alguma restrição, reduza o tamanho de um grupo ou desative 'Evitar pares espelhados'."
+                    };
+                }
+
+                if (!verifyDrawIntegrity(participants, assignment, blocked, avoidMutual)) {
+                    return { ok: false, error: "Falha interna na auditoria do sorteio. Tente novamente." };
+                }
+
+                return {
+                    ok: true,
+                    assignment,
+                    audit: {
+                        total: n,
+                        manualBlocks: exclusions.length,
+                        groupBlocks: Math.floor(groupBlocks / 2),
+                        avoidMutual: !!avoidMutual
+                    }
+                };
+            }
+
+            // =====================================================
+            // ICS CALENDAR GENERATOR (SPOILER-FREE)
+            // =====================================================
+            function escapeIcs(str = "") {
+                return String(str)
+                    .replace(/\\/g, "\\\\")
+                    .replace(/;/g, "\\;")
+                    .replace(/,/g, "\\,")
+                    .replace(/\r?\n/g, "\\n");
+            }
+
+            function downloadEventIcs(payload) {
+                if (!payload.d) return;
+                const [y, m, d] = payload.d.split("-").map(Number);
+                const pad = n => String(n).padStart(2, "0");
+                const dateStr = `${y}${pad(m)}${pad(d)}`;
+
+                let dtStart, dtEnd;
+                if (payload.h && /^\d{2}:\d{2}$/.test(payload.h)) {
+                    const [hh, mm] = payload.h.split(":").map(Number);
+                    const startDate = new Date(y, m - 1, d, hh, mm);
+                    const endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
+                    dtStart = `DTSTART:${dateStr}T${pad(hh)}${pad(mm)}00`;
+                    dtEnd = `DTEND:${endDate.getFullYear()}${pad(endDate.getMonth() + 1)}${pad(endDate.getDate())}T${pad(endDate.getHours())}${pad(endDate.getMinutes())}00`;
+                } else {
+                    const next = new Date(y, m - 1, d + 1);
+                    dtStart = `DTSTART;VALUE=DATE:${dateStr}`;
+                    dtEnd = `DTEND;VALUE=DATE:${next.getFullYear()}${pad(next.getMonth() + 1)}${pad(next.getDate())}`;
+                }
+
+                const descParts = ["Lembrete do evento (sem spoiler do nome sorteado)."];
+                if (payload.b) descParts.push(`Valor sugerido: ${payload.b}`);
+                if (payload.n) descParts.push(`Recado: ${payload.n}`);
+
+                const nowUtc = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+                const ics = [
+                    "BEGIN:VCALENDAR",
+                    "VERSION:2.0",
+                    "PRODID:-//Amigo Secreto Pro//PT-BR",
+                    "BEGIN:VEVENT",
+                    `UID:${uid()}@amigosecretopro`,
+                    `DTSTAMP:${nowUtc}`,
+                    dtStart,
+                    dtEnd,
+                    `SUMMARY:${escapeIcs(payload.e || "Amigo Secreto")}`,
+                    payload.l ? `LOCATION:${escapeIcs(payload.l)}` : "",
+                    `DESCRIPTION:${escapeIcs(descParts.join("\n"))}`,
+                    "END:VEVENT",
+                    "END:VCALENDAR"
+                ].filter(Boolean).join("\r\n");
+
+                const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "amigo-secreto.ics";
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast("Lembrete (.ics) baixado sem spoiler!");
+            }
+
+            // =====================================================
+            // RENDERING: ORGANIZER
+            // =====================================================
+            function switchTab(tabName) {
+                document.querySelectorAll(".tab-btn").forEach(btn => {
+                    const active = btn.dataset.tab === tabName;
+                    btn.classList.toggle("active", active);
+                    btn.setAttribute("aria-selected", active ? "true" : "false");
+                });
+                document.querySelectorAll(".panel").forEach(panel => {
+                    panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+                });
+                if (tabName === "restricoes") renderExclusions();
+                if (tabName === "envios") renderDrawPanel();
+            }
+
+            function updateCounts() {
+                document.getElementById("count-participants").textContent = state.participants.length;
+                const { groupBlocks } = buildBlockedSet(state.participants, [], state.avoidSameGroup);
+                document.getElementById("count-exclusions").textContent = state.exclusions.length + Math.floor(groupBlocks / 2);
+
+                if (state.draw && state.draw.entries) {
+                    const sent = state.draw.entries.filter(e => e.sent).length;
+                    document.getElementById("count-sent").textContent = `${sent}/${state.draw.entries.length}`;
+                } else {
+                    document.getElementById("count-sent").textContent = "0/0";
+                }
+            }
+
+            function updateGroupSuggestions() {
+                const groups = [...new Set(state.participants.map(p => p.group).filter(Boolean))].sort();
+                document.getElementById("group-suggestions").innerHTML = groups
+                    .map(g => `<option value="${escapeHtml(g)}"></option>`)
+                    .join("");
+            }
+
+            function renderEventForm() {
+                document.getElementById("event-name").value = state.event.name || "";
+                document.getElementById("event-budget").value = state.event.budget || "";
+                document.getElementById("event-date").value = state.event.date || "";
+                document.getElementById("event-time").value = state.event.time || "";
+                document.getElementById("event-location").value = state.event.location || "";
+                document.getElementById("event-notes").value = state.event.notes || "";
+                document.getElementById("toggle-avoid-mutual").checked = !!state.avoidMutual;
+                document.getElementById("toggle-avoid-same-group").checked = !!state.avoidSameGroup;
+                document.getElementById("msg-template").value = state.messageTemplate || DEFAULT_MESSAGE_TEMPLATE;
+            }
+
+            function renderParticipants() {
+                updateGroupSuggestions();
+                const list = document.getElementById("participants-list");
+
+                if (state.participants.length === 0) {
+                    list.innerHTML = `
+            <div class="empty">
+              <div style="margin-bottom:10px;">Nenhum participante cadastrado ainda. Adicione acima, cole uma lista ou carregue um exemplo para testar.</div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-load-sample">✨ Carregar exemplo (5 pessoas)</button>
+            </div>`;
+                    updateCounts();
+                    return;
+                }
+
+                list.innerHTML = state.participants.map(p => {
+                    const initial = (p.name.trim()[0] || "?").toUpperCase();
+                    const metaParts = [];
+                    if (p.phone) metaParts.push(`📱 ${escapeHtml(formatPhoneDisplay(p.phone))}`);
+                    if (p.wish) metaParts.push(`🎁 ${escapeHtml(p.wish)}`);
+                    return `
+            <div class="item-row">
+              <div class="item-info">
+                <div class="avatar">${escapeHtml(initial)}</div>
+                <div class="item-main">
+                  <div class="item-name-line">
+                    <span class="item-name">${escapeHtml(p.name)}</span>
+                    ${p.group ? `<span class="pill pill-group">👥 ${escapeHtml(p.group)}</span>` : ""}
+                  </div>
+                  <div class="item-meta">${metaParts.length ? metaParts.join(" &nbsp;•&nbsp; ") : "Sem telefone ou dica"}</div>
+                </div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="edit-participant" data-id="${p.id}">✏️ Editar</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="remove-participant" data-id="${p.id}">Remover</button>
+              </div>
+            </div>
+          `;
+                }).join("");
+
+                updateCounts();
+            }
+
+            function renderExclusions() {
+                const selFrom = document.getElementById("ex-from");
+                const selTo = document.getElementById("ex-to");
+                const options = state.participants
+                    .map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`)
+                    .join("");
+                selFrom.innerHTML = options || `<option value="">Cadastre participantes primeiro</option>`;
+                selTo.innerHTML = options || `<option value="">Cadastre participantes primeiro</option>`;
+
+                const { groupBlocks } = buildBlockedSet(state.participants, [], state.avoidSameGroup);
+                const groupCount = new Set(state.participants.map(p => (p.group || "").toLowerCase()).filter(Boolean)).size;
+                const summaryEl = document.getElementById("group-rule-summary");
+                if (groupCount > 0 && state.avoidSameGroup) {
+                    summaryEl.textContent = `${groupCount} grupo(s) ativo(s) — gerando ${Math.floor(groupBlocks / 2)} bloqueio(s) automático(s) entre membros do mesmo grupo.`;
+                } else {
+                    summaryEl.textContent = "Cadastre o campo 'Grupo/Família' nos participantes para impedir sorteios internos automaticamente.";
+                }
+
+                const list = document.getElementById("exclusions-list");
+                if (state.exclusions.length === 0) {
+                    list.innerHTML = `<div class="empty">Nenhuma restrição individual cadastrada. Todo mundo pode tirar qualquer pessoa (exceto a si mesmo).</div>`;
+                    updateCounts();
+                    return;
+                }
+
+                const byId = Object.fromEntries(state.participants.map(p => [p.id, p.name]));
+                list.innerHTML = state.exclusions.map(ex => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-name">
+                🚫 ${escapeHtml(byId[ex.fromId] || "?")} <span style="color:var(--text-muted); font-weight:400;">não pode tirar</span> ${escapeHtml(byId[ex.toId] || "?")}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-danger btn-sm" data-action="remove-exclusion" data-id="${ex.id}">Remover</button>
+            </div>
+          </div>
+        `).join("");
+
+                updateCounts();
+            }
+
+            function buildInviteLink(token) {
+                return `${getBaseUrl()}#s=${token}`;
+            }
+
+            function buildInviteMessage(entry) {
+                const ev = state.event.name || "Amigo Secreto";
+                const link = buildInviteLink(entry.token);
+                const tpl = (state.messageTemplate || DEFAULT_MESSAGE_TEMPLATE).trim();
+                let msg = tpl
+                    .replace(/\{nome\}/gi, entry.giverName)
+                    .replace(/\{evento\}/gi, ev);
+
+                if (/\{link\}/i.test(msg)) {
+                    msg = msg.replace(/\{link\}/gi, link);
+                } else {
+                    msg += `\n\n${link}`;
+                }
+                return msg;
+            }
+
+            function syncDrawMetadataSilently() {
+                if (!state.draw || !state.draw.entries) return;
+                state.draw.entries = state.draw.entries.map(entry => {
+                    const payload = decodePayload(entry.token);
+                    const updatedToken = encodePayload({
+                        t: state.theme,
+                        e: state.event.name || "Amigo Secreto",
+                        g: payload.g,
+                        r: payload.r,
+                        w: payload.w || "",
+                        b: state.event.budget || "",
+                        d: state.event.date || "",
+                        h: state.event.time || "",
+                        l: state.event.location || "",
+                        n: state.event.notes || ""
+                    });
+                    return { ...entry, token: updatedToken };
+                });
+                state.draw.eventHash = getEventSnapshotHash();
+                saveState();
+            }
+
+            function syncParticipantEditIntoDraw(oldName, newName, newPhone, newWish, participantId) {
+                if (!state.draw || !state.draw.entries) return false;
+                let updatedAnyToken = false;
+                state.draw.entries = state.draw.entries.map(entry => {
+                    const payload = decodePayload(entry.token);
+                    let changed = false;
+                    if (entry.giverId === participantId || payload.g === oldName) {
+                        if (payload.g !== newName) { payload.g = newName; changed = true; }
+                    }
+                    if (payload.r === oldName) {
+                        if (payload.r !== newName) { payload.r = newName; changed = true; }
+                        if ((payload.w || "") !== (newWish || "")) { payload.w = newWish || ""; changed = true; }
+                    }
+                    if (changed) updatedAnyToken = true;
+                    return {
+                        ...entry,
+                        giverName: entry.giverId === participantId ? newName : entry.giverName,
+                        phone: entry.giverId === participantId ? newPhone : entry.phone,
+                        token: changed ? encodePayload(payload) : entry.token
+                    };
+                });
+                return updatedAnyToken;
+            }
+
+            function renderDrawPanel() {
+                const emptyEl = document.getElementById("draw-empty-state");
+                const activeEl = document.getElementById("draw-active-area");
+                const btnRun = document.getElementById("btn-run-draw");
+                const btnReset = document.getElementById("btn-reset-draw");
+
+                if (!state.draw || !state.draw.entries || state.draw.entries.length === 0) {
+                    emptyEl.style.display = "block";
+                    activeEl.style.display = "none";
+                    btnRun.style.display = "inline-flex";
+                    btnReset.style.display = "none";
+                    updateCounts();
+                    return;
+                }
+
+                emptyEl.style.display = "none";
+                activeEl.style.display = "block";
+                btnRun.style.display = "none";
+                btnReset.style.display = "inline-flex";
+
+                const eventStale = state.draw.eventHash && state.draw.eventHash !== getEventSnapshotHash();
+                const rulesStale = state.draw.rulesHash && state.draw.rulesHash !== getRulesSnapshotHash();
+                document.getElementById("draw-event-stale-banner").style.display = eventStale ? "flex" : "none";
+                document.getElementById("draw-rules-stale-banner").style.display = rulesStale ? "flex" : "none";
+
+                const audit = state.draw.audit;
+                const auditText = document.getElementById("audit-summary-text");
+                if (audit) {
+                    const parts = [
+                        `${audit.total} participantes verificados`,
+                        "0 conflitos",
+                        audit.avoidMutual ? "sem pares espelhados" : null,
+                        audit.groupBlocks > 0 ? `${audit.groupBlocks} bloqueio(s) de grupo` : null,
+                        audit.manualBlocks > 0 ? `${audit.manualBlocks} restrição(ões) manual(is)` : null
+                    ].filter(Boolean);
+                    auditText.textContent = `Auditoria matemática: ${parts.join(" • ")}.`;
+                } else {
+                    auditText.textContent = "Clique em WhatsApp para enviar a mensagem pronta de cada participante.";
+                }
+
+                const entries = state.draw.entries;
+                const sentCount = entries.filter(e => e.sent).length;
+                const pct = Math.round((sentCount / entries.length) * 100);
+
+                document.getElementById("progress-label").textContent = `${sentCount} de ${entries.length} enviados (${pct}%)`;
+                document.getElementById("progress-fill").style.width = `${pct}%`;
+
+                const filtered = entries
+                    .map((entry, idx) => ({ entry, idx }))
+                    .filter(({ entry }) => {
+                        if (drawFilter === "pending" && entry.sent) return false;
+                        if (drawFilter === "sent" && !entry.sent) return false;
+                        if (drawSearchQuery && !entry.giverName.toLowerCase().includes(drawSearchQuery.toLowerCase())) return false;
+                        return true;
+                    });
+
+                const canNativeShare = typeof navigator.share === "function";
+                const list = document.getElementById("draw-links-list");
+
+                if (filtered.length === 0) {
+                    list.innerHTML = `<div class="empty">Nenhum participante encontrado nesse filtro.</div>`;
+                    updateCounts();
+                    return;
+                }
+
+                list.innerHTML = filtered.map(({ entry, idx }) => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="avatar">${escapeHtml((entry.giverName[0] || "?").toUpperCase())}</div>
+              <div class="item-main">
+                <div class="item-name">${escapeHtml(entry.giverName)}</div>
+                <div class="item-meta">
+                  <span class="pill ${entry.sent ? "pill-sent" : "pill-pending"}">
+                    ${entry.sent ? "✓ Enviado" : "⏳ Pendente"}
+                  </span>
+                  ${entry.phone ? `<span>📱 ${escapeHtml(formatPhoneDisplay(entry.phone))}</span>` : "<span>Escolher contato no app</span>"}
+                </div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-whatsapp btn-sm" data-action="send-wa" data-idx="${idx}">💬 WhatsApp</button>
+              ${canNativeShare ? `<button type="button" class="btn btn-ghost btn-sm" data-action="native-share" data-idx="${idx}">📤 Enviar</button>` : ""}
+              <button type="button" class="btn btn-ghost btn-sm" data-action="copy-invite" data-idx="${idx}">🔗 Copiar</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-sent" data-idx="${idx}">
+                ${entry.sent ? "Desmarcar" : "Marcar ✓"}
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+                updateCounts();
+            }
+
+            // =====================================================
+            // EDIT PARTICIPANT MODAL
+            // =====================================================
+            function openEditModal(id) {
+                const p = state.participants.find(x => x.id === id);
+                if (!p) return;
+
+                document.getElementById("edit-p-id").value = p.id;
+                document.getElementById("edit-p-name").value = p.name;
+                document.getElementById("edit-p-phone").value = p.phone || "";
+                document.getElementById("edit-p-group").value = p.group || "";
+                document.getElementById("edit-p-wish").value = p.wish || "";
+
+                const noteEl = document.getElementById("edit-modal-note");
+                noteEl.textContent = state.draw
+                    ? "Alterar nome, telefone ou dica atualiza os links silenciosamente mantendo os mesmos pares sorteados."
+                    : "Atualize os dados do participante abaixo.";
+
+                document.getElementById("edit-modal").classList.add("open");
+                document.getElementById("edit-p-name").focus();
+            }
+
+            // =====================================================
+            // REVEAL VIEW, GIFT ANIMATION & CONFETTI
+            // =====================================================
+            function stopConfetti() {
+                if (confettiFrame) {
+                    cancelAnimationFrame(confettiFrame);
+                    confettiFrame = null;
+                }
+                const canvas = document.getElementById("confetti-canvas");
+                const ctx = canvas.getContext("2d");
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+
+            function launchConfetti() {
+                if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+                const canvas = document.getElementById("confetti-canvas");
+                const ctx = canvas.getContext("2d");
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const colors = ["#e85d4a", "#f4c56a", "#22c55e", "#38bdf8", "#f472b6", "#ffffff"];
+                const pieces = Array.from({ length: 125 }, () => {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 3 + Math.random() * 6.5;
+                    return {
+                        x: w / 2 + (Math.random() - 0.5) * 80,
+                        y: h * 0.36,
+                        w: 7 + Math.random() * 6,
+                        h: 4 + Math.random() * 6,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 4.5,
+                        rot: Math.random() * Math.PI * 2,
+                        vrot: (Math.random() - 0.5) * 0.22,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    };
+                });
+
+                let frames = 0;
+                stopConfetti();
+                function tick() {
+                    ctx.clearRect(0, 0, w, h);
+                    for (const p of pieces) {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.14;
+                        p.vx *= 0.99;
+                        p.rot += p.vrot;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    }
+                    if (++frames < 200) {
+                        confettiFrame = requestAnimationFrame(tick);
+                    } else {
+                        stopConfetti();
+                    }
+                }
+                tick();
+            }
+
+            function openInvalidLinkScreen() {
+                document.getElementById("organizer-view").style.display = "none";
+                document.getElementById("reveal-view").style.display = "none";
+                document.getElementById("reveal-error-view").style.display = "flex";
+                document.getElementById("btn-error-home").href = getBaseUrl();
+            }
+
+            function openRevealScreen(payload, isDemo = false) {
+                activeRevealPayload = payload;
+                if (payload.t) applyTheme(payload.t);
+
+                document.getElementById("organizer-view").style.display = "none";
+                document.getElementById("reveal-error-view").style.display = "none";
+                document.getElementById("reveal-view").style.display = "flex";
+
+                document.getElementById("reveal-demo-banner").style.display = isDemo ? "block" : "none";
+                document.getElementById("btn-exit-demo").style.display = isDemo ? "inline-flex" : "none";
+                document.getElementById("btn-create-own").style.display = isDemo ? "none" : "inline-flex";
+                document.getElementById("btn-create-own").href = getBaseUrl();
+
+                document.getElementById("reveal-event-name").textContent = payload.e || "Amigo Secreto";
+                document.getElementById("reveal-giver").textContent = payload.g || "Participante";
+                document.getElementById("reveal-identity-badge").textContent = payload.g || "Participante";
+                document.getElementById("reveal-receiver").textContent = payload.r || "---";
+
+                // Countdown badge
+                const countdownEl = document.getElementById("reveal-countdown");
+                const days = getDaysUntil(payload.d);
+                if (days !== null && days >= 0) {
+                    countdownEl.style.display = "inline-flex";
+                    if (days === 0) countdownEl.textContent = "🎉 A troca é hoje!";
+                    else if (days === 1) countdownEl.textContent = "⏳ Falta 1 dia para a troca!";
+                    else countdownEl.textContent = `📅 Faltam ${days} dias para a troca`;
+                } else {
+                    countdownEl.style.display = "none";
+                }
+
+                // Wishlist + copy wish
+                const wishEl = document.getElementById("reveal-wishlist");
+                const btnCopyWish = document.getElementById("btn-copy-wish");
+                if (payload.w) {
+                    wishEl.style.display = "block";
+                    wishEl.innerHTML = `💡 <strong>Dica de presente:</strong> ${escapeHtml(payload.w)}`;
+                    btnCopyWish.style.display = "inline-flex";
+                } else {
+                    wishEl.style.display = "none";
+                    btnCopyWish.style.display = "none";
+                }
+
+                // Event details chips
+                const details = [];
+                if (payload.b) details.push({ label: "Valor sugerido", value: payload.b });
+                if (payload.d) {
+                    const dateVal = payload.h ? `${formatDateBR(payload.d)} às ${payload.h}` : formatDateBR(payload.d);
+                    details.push({ label: "Data", value: dateVal });
+                }
+                if (payload.l) details.push({ label: "Local", value: payload.l });
+
+                document.getElementById("reveal-details").innerHTML = details.map(item => `
+          <div class="detail-chip">
+            <span>${escapeHtml(item.label)}</span>
+            <strong>${escapeHtml(item.value)}</strong>
+          </div>
+        `).join("");
+
+                document.getElementById("btn-add-calendar").style.display = payload.d ? "inline-flex" : "none";
+
+                const notesEl = document.getElementById("reveal-notes-box");
+                if (payload.n) {
+                    notesEl.style.display = "block";
+                    notesEl.innerHTML = `<strong style="color:var(--text);">📌 Recado do organizador:</strong><br/>${escapeHtml(payload.n)}`;
+                } else {
+                    notesEl.style.display = "none";
+                }
+
+                const stage = document.getElementById("gift-stage");
+                const secretBox = document.getElementById("secret-box");
+                const btnReveal = document.getElementById("btn-reveal-secret");
+                const btnHide = document.getElementById("btn-hide-secret");
+                const instruction = document.getElementById("reveal-instruction");
+
+                let isOpened = false;
+                let isAnimating = false;
+
+                function resetBox() {
+                    stopConfetti();
+                    isOpened = false;
+                    isAnimating = false;
+                    stage.classList.remove("opened", "shaking");
+                    secretBox.style.display = "none";
+                    btnReveal.style.display = "inline-flex";
+                    btnReveal.disabled = false;
+                    btnHide.style.display = "none";
+                    instruction.textContent = "Certifique-se de que ninguém está olhando sua tela e toque no presente para abrir.";
+                }
+
+                function triggerOpen() {
+                    if (isOpened || isAnimating) return;
+                    isAnimating = true;
+                    stage.classList.add("shaking");
+                    btnReveal.disabled = true;
+
+                    setTimeout(() => {
+                        stage.classList.remove("shaking");
+                        stage.classList.add("opened");
+                        secretBox.style.display = "block";
+                        btnReveal.style.display = "none";
+                        btnReveal.disabled = false;
+                        btnHide.style.display = "inline-flex";
+                        instruction.textContent = "Shhh! Guarde segredo até o dia da revelação.";
+                        isOpened = true;
+                        isAnimating = false;
+                        launchConfetti();
+                        playCelebrationChime();
+                    }, 420);
+                }
+
+                resetBox();
+
+                btnReveal.onclick = triggerOpen;
+                stage.onclick = () => (isOpened ? resetBox() : triggerOpen());
+                stage.onkeydown = e => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        isOpened ? resetBox() : triggerOpen();
+                    }
+                };
+                btnHide.onclick = resetBox;
+            }
+
+            // =====================================================
+            // EXECUTE DRAW HELPER
+            // =====================================================
+            async function executeDraw() {
+                const result = generateSecretSantaPairs(
+                    state.participants,
+                    state.exclusions,
+                    state.avoidMutual,
+                    state.avoidSameGroup
+                );
+                if (!result.ok) {
+                    await openDialog({
+                        title: "Não foi possível sortear",
+                        message: result.error,
+                        confirmText: "Entendi",
+                        alertOnly: true
+                    });
+                    return;
+                }
+
+                const byId = Object.fromEntries(state.participants.map(p => [p.id, p]));
+                const orderedGivers = cryptoShuffle(state.participants);
+
+                const entries = orderedGivers.map(giver => {
+                    const receiver = byId[result.assignment[giver.id]];
+                    const token = encodePayload({
+                        t: state.theme,
+                        e: state.event.name || "Amigo Secreto",
+                        g: giver.name,
+                        r: receiver.name,
+                        w: receiver.wish || "",
+                        b: state.event.budget || "",
+                        d: state.event.date || "",
+                        h: state.event.time || "",
+                        l: state.event.location || "",
+                        n: state.event.notes || ""
+                    });
+                    return {
+                        giverId: giver.id,
+                        giverName: giver.name,
+                        phone: giver.phone || "",
+                        token,
+                        sent: false
+                    };
+                });
+
+                state.draw = {
+                    createdAt: Date.now(),
+                    eventHash: getEventSnapshotHash(),
+                    rulesHash: getRulesSnapshotHash(),
+                    audit: result.audit,
+                    entries
+                };
+                saveState();
+                renderDrawPanel();
+                showToast("Sorteio auditado e blindado concluído!");
+            }
+
+            // =====================================================
+            // INIT & EVENT LISTENERS
+            // =====================================================
+            function init() {
+                // Sound toggle
+                const soundBtn = document.getElementById("btn-sound-toggle");
+                soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+                soundBtn.addEventListener("click", () => {
+                    soundEnabled = !soundEnabled;
+                    localStorage.setItem(SOUND_KEY, soundEnabled ? "1" : "0");
+                    soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+                });
+
+                // Reveal action buttons
+                document.getElementById("btn-add-calendar").addEventListener("click", () => {
+                    if (activeRevealPayload) downloadEventIcs(activeRevealPayload);
+                });
+
+                document.getElementById("btn-copy-wish").addEventListener("click", async () => {
+                    if (!activeRevealPayload?.w) return;
+                    try {
+                        await navigator.clipboard.writeText(activeRevealPayload.w);
+                        showToast("Dica de presente copiada!");
+                    } catch {
+                        showToast("Não foi possível copiar automaticamente.");
+                    }
+                });
+
+                // Custom dialog listeners
+                document.getElementById("dialog-confirm").addEventListener("click", () => closeDialog(true));
+                document.getElementById("dialog-cancel").addEventListener("click", () => closeDialog(false));
+                document.getElementById("dialog-modal").addEventListener("click", e => {
+                    if (e.target.id === "dialog-modal") closeDialog(false);
+                });
+
+                // Global Escape closes modals
+                document.addEventListener("keydown", e => {
+                    if (e.key !== "Escape") return;
+                    if (document.getElementById("dialog-modal").classList.contains("open")) {
+                        closeDialog(false);
+                    } else {
+                        document.getElementById("bulk-modal").classList.remove("open");
+                        document.getElementById("edit-modal").classList.remove("open");
+                    }
+                });
+
+                // Check if opened via secret guest link (#s= or ?s=)
+                const token = getSecretTokenFromUrl();
+                if (token) {
+                    try {
+                        const payload = decodePayload(token);
+                        if (!payload.g || !payload.r) throw new Error("Incompleto");
+                        openRevealScreen(payload, false);
+                        return;
+                    } catch (_) {
+                        openInvalidLinkScreen();
+                        return;
+                    }
+                }
+
+                if (window.location.protocol === "file:") {
+                    document.getElementById("file-protocol-warning").style.display = "flex";
+                }
+
+                loadState();
+                applyTheme(state.theme);
+                renderEventForm();
+                renderParticipants();
+                renderExclusions();
+                renderDrawPanel();
+
+                // Theme buttons
+                document.querySelectorAll(".theme-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        state.theme = btn.dataset.themeChoice;
+                        applyTheme(state.theme);
+                        saveState();
+                        renderDrawPanel();
+                        showToast("Tema visual atualizado!");
+                    });
+                });
+
+                // Tabs & navigation
+                document.querySelectorAll(".tab-btn").forEach(btn => {
+                    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+                });
+                document.querySelectorAll("[data-go-tab]").forEach(btn => {
+                    btn.addEventListener("click", () => switchTab(btn.dataset.goTab));
+                });
+
+                // Event inputs auto-save
+                const bindField = (id, key) => {
+                    document.getElementById(id).addEventListener("input", e => {
+                        state.event[key] = e.target.value;
+                        saveState();
+                    });
+                };
+                bindField("event-name", "name");
+                bindField("event-budget", "budget");
+                bindField("event-date", "date");
+                bindField("event-time", "time");
+                bindField("event-location", "location");
+                bindField("event-notes", "notes");
+
+                // Rules toggles
+                document.getElementById("toggle-avoid-mutual").addEventListener("change", e => {
+                    state.avoidMutual = e.target.checked;
+                    saveState();
+                });
+
+                document.getElementById("toggle-avoid-same-group").addEventListener("change", e => {
+                    state.avoidSameGroup = e.target.checked;
+                    saveState();
+                    renderExclusions();
+                });
+
+                // Message template customization
+                const msgInput = document.getElementById("msg-template");
+                msgInput.addEventListener("input", e => {
+                    state.messageTemplate = e.target.value;
+                    saveState();
+                });
+
+                document.querySelectorAll("[data-insert-var]").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const v = btn.dataset.insertVar;
+                        const start = msgInput.selectionStart ?? msgInput.value.length;
+                        const end = msgInput.selectionEnd ?? msgInput.value.length;
+                        msgInput.value = msgInput.value.slice(0, start) + v + msgInput.value.slice(end);
+                        state.messageTemplate = msgInput.value;
+                        saveState();
+                        msgInput.focus();
+                    });
+                });
+
+                document.getElementById("btn-reset-template").addEventListener("click", () => {
+                    state.messageTemplate = DEFAULT_MESSAGE_TEMPLATE;
+                    msgInput.value = DEFAULT_MESSAGE_TEMPLATE;
+                    saveState();
+                    showToast("Mensagem padrão restaurada!");
+                });
+
+                // Add participant
+                document.getElementById("add-participant-form").addEventListener("submit", async e => {
+                    e.preventDefault();
+                    const nameInput = document.getElementById("p-name");
+                    const phoneInput = document.getElementById("p-phone");
+                    const groupInput = document.getElementById("p-group");
+                    const wishInput = document.getElementById("p-wish");
+                    const name = normalizeText(nameInput.value);
+                    if (!name) return;
+
+                    if (state.participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                        showToast("Já existe um participante com esse nome.");
+                        return;
+                    }
+
+                    if (state.draw) {
+                        const ok = await openDialog({
+                            title: "Adicionar participante?",
+                            message: "Já existe um sorteio ativo. Adicionar uma nova pessoa apagará o sorteio atual para você sortear novamente.",
+                            confirmText: "Adicionar e limpar sorteio",
+                            danger: true
+                        });
+                        if (!ok) return;
+                        state.draw = null;
+                    }
+
+                    state.participants.push({
+                        id: uid(),
+                        name,
+                        phone: phoneInput.value.trim(),
+                        group: normalizeText(groupInput.value),
+                        wish: wishInput.value.trim()
+                    });
+
+                    nameInput.value = "";
+                    phoneInput.value = "";
+                    groupInput.value = "";
+                    wishInput.value = "";
+                    nameInput.focus();
+
+                    saveState();
+                    renderParticipants();
+                    renderDrawPanel();
+                    showToast(`${name} adicionado!`);
+                });
+
+                // Delegated actions: participants list (+ sample data loader)
+                document.getElementById("participants-list").addEventListener("click", async e => {
+                    if (e.target.closest("#btn-load-sample")) {
+                        state.participants = [
+                            { id: uid(), name: "Ana", phone: "", group: "Família Silva", wish: "Livro de suspense ou chocolate" },
+                            { id: uid(), name: "Carlos", phone: "", group: "Família Silva", wish: "Caneca térmica ou café especial" },
+                            { id: uid(), name: "Mariana", phone: "", group: "Amigos", wish: "Vela aromática ou fone bluetooth" },
+                            { id: uid(), name: "Pedro", phone: "", group: "Amigos", wish: "Camiseta tamanho G ou jogo de tabuleiro" },
+                            { id: uid(), name: "Júlia", phone: "", group: "", wish: "Perfume doce ou kit skincare" }
+                        ];
+                        saveState();
+                        renderParticipants();
+                        showToast("Exemplo carregado! Teste as abas de Restrições e Envios.");
+                        return;
+                    }
+
+                    const btn = e.target.closest("button[data-action]");
+                    if (!btn) return;
+                    const id = btn.dataset.id;
+
+                    if (btn.dataset.action === "edit-participant") {
+                        openEditModal(id);
+                    } else if (btn.dataset.action === "remove-participant") {
+                        if (state.draw) {
+                            const ok = await openDialog({
+                                title: "Remover participante?",
+                                message: "Remover alguém de um sorteio ativo apagará os links atuais para você sortear novamente.",
+                                confirmText: "Remover",
+                                danger: true
+                            });
+                            if (!ok) return;
+                            state.draw = null;
+                        }
+                        state.participants = state.participants.filter(p => p.id !== id);
+                        state.exclusions = state.exclusions.filter(ex => ex.fromId !== id && ex.toId !== id);
+                        saveState();
+                        renderParticipants();
+                        renderDrawPanel();
+                        showToast("Participante removido.");
+                    }
+                });
+
+                // Edit participant modal
+                const editModal = document.getElementById("edit-modal");
+                document.getElementById("btn-close-edit").addEventListener("click", () => editModal.classList.remove("open"));
+                editModal.addEventListener("click", e => {
+                    if (e.target === editModal) editModal.classList.remove("open");
+                });
+
+                document.getElementById("edit-participant-form").addEventListener("submit", e => {
+                    e.preventDefault();
+                    const id = document.getElementById("edit-p-id").value;
+                    const newName = normalizeText(document.getElementById("edit-p-name").value);
+                    const newPhone = document.getElementById("edit-p-phone").value.trim();
+                    const newGroup = normalizeText(document.getElementById("edit-p-group").value);
+                    const newWish = document.getElementById("edit-p-wish").value.trim();
+                    if (!newName) return;
+
+                    const p = state.participants.find(x => x.id === id);
+                    if (!p) return;
+
+                    if (state.participants.some(x => x.id !== id && x.name.toLowerCase() === newName.toLowerCase())) {
+                        showToast("Já existe outro participante com esse nome.");
+                        return;
+                    }
+
+                    const oldName = p.name;
+                    p.name = newName;
+                    p.phone = newPhone;
+                    p.group = newGroup;
+                    p.wish = newWish;
+
+                    const tokenUpdated = syncParticipantEditIntoDraw(oldName, newName, newPhone, newWish, id);
+
+                    saveState();
+                    renderParticipants();
+                    renderExclusions();
+                    renderDrawPanel();
+                    editModal.classList.remove("open");
+                    showToast(tokenUpdated
+                        ? "Atualizado! Links sincronizados (reenvie se alguém já recebeu)."
+                        : "Participante atualizado!"
+                    );
+                });
+
+                // Clear participants
+                document.getElementById("btn-clear-participants").addEventListener("click", async () => {
+                    if (state.participants.length === 0) return;
+                    const ok = await openDialog({
+                        title: "Limpar lista de participantes?",
+                        message: "Todos os participantes, restrições e o sorteio atual serão removidos.",
+                        confirmText: "Limpar tudo",
+                        danger: true
+                    });
+                    if (!ok) return;
+                    state.participants = [];
+                    state.exclusions = [];
+                    state.draw = null;
+                    saveState();
+                    renderParticipants();
+                    renderExclusions();
+                    renderDrawPanel();
+                    showToast("Lista limpa.");
+                });
+
+                // Reset entire event
+                document.getElementById("btn-reset-all").addEventListener("click", async () => {
+                    const ok = await openDialog({
+                        title: "Começar um novo evento do zero?",
+                        message: "Isso apagará os detalhes do evento, participantes, restrições e sorteio salvos neste navegador.",
+                        confirmText: "Zerar tudo",
+                        danger: true
+                    });
+                    if (!ok) return;
+                    const currentTheme = state.theme;
+                    state = createDefaultState();
+                    state.theme = currentTheme;
+                    saveState();
+                    renderEventForm();
+                    renderParticipants();
+                    renderExclusions();
+                    renderDrawPanel();
+                    showToast("Tudo zerado para um novo evento!");
+                });
+
+                // Bulk import modal
+                const bulkModal = document.getElementById("bulk-modal");
+                document.getElementById("btn-open-bulk").addEventListener("click", () => {
+                    bulkModal.classList.add("open");
+                    document.getElementById("bulk-textarea").focus();
+                });
+                document.getElementById("btn-close-bulk").addEventListener("click", () => bulkModal.classList.remove("open"));
+                bulkModal.addEventListener("click", e => {
+                    if (e.target === bulkModal) bulkModal.classList.remove("open");
+                });
+
+                document.getElementById("btn-confirm-bulk").addEventListener("click", async () => {
+                    const text = document.getElementById("bulk-textarea").value;
+                    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                    if (lines.length === 0) return;
+
+                    if (state.draw) {
+                        const ok = await openDialog({
+                            title: "Importar e limpar sorteio?",
+                            message: "Adicionar novos participantes apagará o sorteio ativo atual.",
+                            confirmText: "Importar",
+                            danger: true
+                        });
+                        if (!ok) return;
+                        state.draw = null;
+                    }
+
+                    let added = 0;
+                    let skipped = 0;
+
+                    for (const line of lines) {
+                        const sep = line.includes("\t") ? "\t" : (line.includes(";") ? ";" : ",");
+                        const parts = line.split(sep).map(s => s.trim());
+                        const name = normalizeText(parts[0] || "");
+                        if (!name) continue;
+                        if (state.participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                            skipped++;
+                            continue;
+                        }
+
+                        state.participants.push({
+                            id: uid(),
+                            name: name.slice(0, 60),
+                            phone: (parts[1] || "").slice(0, 25),
+                            group: normalizeText(parts[2] || "").slice(0, 40),
+                            wish: parts.slice(3).join(", ").slice(0, 120)
+                        });
+                        added++;
+                    }
+
+                    saveState();
+                    renderParticipants();
+                    renderDrawPanel();
+                    document.getElementById("bulk-textarea").value = "";
+                    bulkModal.classList.remove("open");
+                    showToast(skipped > 0
+                        ? `${added} importado(s), ${skipped} duplicado(s) ignorado(s).`
+                        : `${added} participante(s) importado(s)!`
+                    );
+                });
+
+                // Add exclusion
+                document.getElementById("add-exclusion-form").addEventListener("submit", e => {
+                    e.preventDefault();
+                    const fromId = document.getElementById("ex-from").value;
+                    const toId = document.getElementById("ex-to").value;
+                    const mutual = document.getElementById("ex-mutual").checked;
+
+                    if (!fromId || !toId) return;
+                    if (fromId === toId) {
+                        showToast("Ninguém já pode tirar a si mesmo automaticamente.");
+                        return;
+                    }
+
+                    let added = 0;
+                    const addPair = (a, b) => {
+                        if (!state.exclusions.some(x => x.fromId === a && x.toId === b)) {
+                            state.exclusions.push({ id: uid(), fromId: a, toId: b });
+                            added++;
+                        }
+                    };
+                    addPair(fromId, toId);
+                    if (mutual) addPair(toId, fromId);
+
+                    saveState();
+                    renderExclusions();
+                    showToast(added > 0 ? "Restrição adicionada!" : "Essa restrição já existe.");
+                });
+
+                // Remove exclusion
+                document.getElementById("exclusions-list").addEventListener("click", e => {
+                    const btn = e.target.closest("button[data-action='remove-exclusion']");
+                    if (!btn) return;
+                    const id = btn.dataset.id;
+                    state.exclusions = state.exclusions.filter(x => x.id !== id);
+                    saveState();
+                    renderExclusions();
+                });
+
+                // Draw buttons
+                document.getElementById("btn-run-draw").addEventListener("click", executeDraw);
+
+                document.getElementById("btn-reset-draw").addEventListener("click", async () => {
+                    const ok = await openDialog({
+                        title: "Refazer o sorteio?",
+                        message: "Os links antigos serão invalidados e você precisará enviar os novos convites para todos.",
+                        confirmText: "Apagar sorteio",
+                        danger: true
+                    });
+                    if (!ok) return;
+                    state.draw = null;
+                    saveState();
+                    renderDrawPanel();
+                    showToast("Sorteio apagado. Pronto para sortear novamente!");
+                });
+
+                document.getElementById("btn-sync-event-links").addEventListener("click", () => {
+                    syncDrawMetadataSilently();
+                    renderDrawPanel();
+                    showToast("Links atualizados mantendo os mesmos pares!");
+                });
+
+                document.getElementById("btn-redraw-rules").addEventListener("click", async () => {
+                    const ok = await openDialog({
+                        title: "Refazer sorteio com as novas regras?",
+                        message: "Isso gerará novos pares obedecendo às restrições atualizadas.",
+                        confirmText: "Sortear novamente",
+                        danger: true
+                    });
+                    if (!ok) return;
+                    await executeDraw();
+                });
+
+                // Draw filters & search
+                document.querySelectorAll(".filter-pill").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        drawFilter = btn.dataset.filter;
+                        document.querySelectorAll(".filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+                        renderDrawPanel();
+                    });
+                });
+
+                document.getElementById("draw-search").addEventListener("input", e => {
+                    drawSearchQuery = e.target.value.trim();
+                    renderDrawPanel();
+                });
+
+                // Delegated actions: draw links
+                document.getElementById("draw-links-list").addEventListener("click", async e => {
+                    const btn = e.target.closest("button[data-action]");
+                    if (!btn || !state.draw) return;
+                    const idx = Number(btn.dataset.idx);
+                    const entry = state.draw.entries[idx];
+                    if (!entry) return;
+
+                    if (btn.dataset.action === "send-wa") {
+                        const text = encodeURIComponent(buildInviteMessage(entry));
+                        const phone = formatPhoneForWhatsApp(entry.phone);
+                        const url = phone
+                            ? `https://wa.me/${phone}?text=${text}`
+                            : `https://api.whatsapp.com/send?text=${text}`;
+                        entry.sent = true;
+                        saveState();
+                        renderDrawPanel();
+                        window.open(url, "_blank", "noopener,noreferrer");
+                    } else if (btn.dataset.action === "native-share" && navigator.share) {
+                        try {
+                            await navigator.share({
+                                title: `Convite — ${state.event.name || "Amigo Secreto"}`,
+                                text: buildInviteMessage(entry)
+                            });
+                            entry.sent = true;
+                            saveState();
+                            renderDrawPanel();
+                        } catch (_) { }
+                    } else if (btn.dataset.action === "copy-invite") {
+                        const msg = buildInviteMessage(entry);
+                        try {
+                            await navigator.clipboard.writeText(msg);
+                            entry.sent = true;
+                            saveState();
+                            renderDrawPanel();
+                            showToast(`Convite de ${entry.giverName} copiado!`);
+                        } catch {
+                            await openDialog({
+                                title: "Copie o convite",
+                                message: msg,
+                                confirmText: "Fechar",
+                                alertOnly: true
+                            });
+                        }
+                    } else if (btn.dataset.action === "toggle-sent") {
+                        entry.sent = !entry.sent;
+                        saveState();
+                        renderDrawPanel();
+                    }
+                });
+
+                // Backup Export / Import
+                document.getElementById("btn-export-backup").addEventListener("click", () => {
+                    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `amigo-secreto-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast("Backup salvo (sem revelar nenhum par)!");
+                });
+
+                const fileInput = document.getElementById("import-file-input");
+                document.getElementById("btn-import-backup").addEventListener("click", () => fileInput.click());
+                fileInput.addEventListener("change", e => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = async () => {
+                        try {
+                            state = sanitizeImportedState(JSON.parse(reader.result));
+                            saveState();
+                            applyTheme(state.theme);
+                            renderEventForm();
+                            renderParticipants();
+                            renderExclusions();
+                            renderDrawPanel();
+                            showToast("Backup restaurado com sucesso!");
+                        } catch {
+                            await openDialog({
+                                title: "Backup inválido",
+                                message: "O arquivo selecionado não é um backup válido do Amigo Secreto Pro.",
+                                confirmText: "Entendi",
+                                alertOnly: true
+                            });
+                        }
+                    };
+                    reader.readAsText(file);
+                    fileInput.value = "";
+                });
+
+                // Demo preview
+                document.getElementById("btn-demo-preview").addEventListener("click", () => {
+                    openRevealScreen({
+                        t: state.theme,
+                        e: state.event.name || "Amigo Secreto",
+                        g: "Maria (Exemplo)",
+                        r: "João (Exemplo)",
+                        w: "Chocolate amargo ou caneca criativa",
+                        b: state.event.budget || "R$ 50 a R$ 80",
+                        d: state.event.date || new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
+                        h: state.event.time || "19:30",
+                        l: state.event.location || "Confraternização da turma",
+                        n: state.event.notes || "Lembre de não contar para ninguém até o dia da troca!"
+                    }, true);
+                });
+
+                document.getElementById("btn-exit-demo").addEventListener("click", () => {
+                    stopConfetti();
+                    document.getElementById("reveal-view").style.display = "none";
+                    document.getElementById("organizer-view").style.display = "block";
+                    applyTheme(state.theme);
+                });
+            }
+
+            init();
+        })();
+    </script>
+</body>
+
+</html>
