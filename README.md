@@ -6,7 +6,7 @@
 
 Aplicação web **100% client-side** para organizar sorteios de Amigo Secreto com privacidade total, restrições inteligentes e convites animados para WhatsApp — sem backend, sem banco de dados e sem spoiler para o organizador.
 
-👉 **[Acessar o Amigo Secreto Pro online](https://hendrickguns.github.io/amigo-secreto/)**
+👉 **[Acessar o Amigo Secreto online](https://hendrickguns.github.io/amigo-secreto/)**
 
 ---
 
